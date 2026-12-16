@@ -1,3 +1,4 @@
+p
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,4 +28,163 @@ body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1
 .filters{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 14px;margin:0 -16px;scrollbar-width:none}
 .filters button{flex:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:8px 16px;border-radius:99px;font:600 14px var(--body);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.grid{display:grid;grid-template-col
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr);gap:22px 16px}}
+.pic{aspect-ratio:4/5;background:var(--stone);border-radius:14px;overflow:hidden;display:grid;place-items:center;font:800 44px var(--display);color:var(--taupe)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.card h3{font-size:15px;font-weight:600;margin-top:8px;line-height:1.3}
+.card .cat{font-size:13px;color:var(--taupe)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price{font:700 16px var(--display)}
+.add{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:8px 14px;font:600 13px var(--body);cursor:pointer}
+h2{font:800 28px var(--display);letter-spacing:-.03em;margin-bottom:6px}
+.deliv{padding:48px 0 24px}
+.deliv>.wrap>p{color:#4a4742;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+@media(min-width:700px){.opts{grid-template-columns:repeat(3,1fr)}}
+.opt{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.opt b{display:block;font-family:var(--display);font-size:18px}
+.opt span{font-size:14px;color:#4a4742}
+.opt em{display:block;margin-top:8px;font:600 14px var(--body);font-style:normal}
+footer{padding:28px 0;color:var(--taupe);font-size:14px;text-align:center}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:15px 22px;display:flex;justify-content:space-between;font:600 16px var(--body);cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+@media(min-width:700px){.bar{left:auto;width:320px;right:24px}}
+#sheet{position:fixed;inset:0;z-index:10;background:rgba(28,27,26,.5);display:none}
+#sheet.open{display:block}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 16px 24px;animation:in .25s ease-out}
+@media(min-width:700px){.panel{left:auto;width:440px;top:0;max-height:none;border-radius:0}}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.x{background:none;border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;font:600 14px var(--body);cursor:pointer}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-weight:700;cursor:pointer}
+.qty span{display:inline-block;min-width:26px;text-align:center}
+.empty{color:var(--taupe);padding:24px 0;text-align:center}
+fieldset{border:0;padding:0;margin:16px 0 8px}
+legend{font:700 15px var(--display);margin-bottom:8px}
+.dopt{display:block;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;background:var(--bg)}
+.dopt:has(input:checked){border-color:var(--ink);background:#fff}
+.dopt input{margin-right:8px;accent-color:var(--ink)}
+.dopt small{display:block;color:#4a4742;margin-left:24px}
+.f{display:grid;gap:8px;margin:8px 0}
+.f input,.f select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:16px var(--body);background:#fff}
+.sum{display:flex;justify-content:space-between;padding:3px 0}
+.sum.t{font:700 18px var(--display);border-top:1.5px solid var(--ink);margin-top:8px;padding-top:10px}
+.send{width:100%;margin-top:14px;background:#25d366;color:var(--ink);border:0;border-radius:99px;padding:15px;font:600 16px var(--body);cursor:pointer}
+.note{font-size:13px;color:var(--taupe);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><span class="logo">Just Accessories</span><a href="#delivery">Delivery</a></div>
+ <div class="hero">
+  <h1>Just<br>accessories.</h1>
+  <p>Sunglasses, handheld fans, lashes and more. Add to cart, send your order on WhatsApp, and we sort the rest.</p>
+ </div>
+ <div class="filters" id="filters" role="group" aria-label="Filter products"></div>
+ <div class="grid" id="grid"></div>
+</div>
+
+<section class="deliv" id="delivery"><div class="wrap">
+ <h2>How you get it</h2>
+ <p>Pick one at checkout. We confirm the fee and details with you on WhatsApp before anything is sent.</p>
+ <div class="opts">
+  <div class="opt"><b>Meet-up</b><span>Central Johannesburg. We meet at a busy, public spot we agree on together.</span><em>Pay when you receive</em></div>
+  <div class="opt"><b>Pickup point</b><span>Collect from a locker or store near you (Pudo, PAXI or Pargo). Good for Randburg, Midrand and beyond.</span><em>From about R60</em></div>
+  <div class="opt"><b>Courier to your door</b><span>Faster, straight to your address anywhere in Gauteng and beyond.</span><em>Quoted on WhatsApp</em></div>
+ </div>
+</div></section>
+<footer>Just Accessories · Johannesburg</footer>
+
+<button class="bar" id="open" aria-label="Open cart"><span>View cart (<span id="count">0</span>)</span><span id="barTotal">R0</span></button>
+
+<div id="sheet" aria-hidden="true"><div class="panel" role="dialog" aria-label="Your cart">
+ <div class="ph"><h2>Your cart</h2><button class="x" id="close">Close</button></div>
+ <div id="items"></div>
+ <fieldset id="dtype"><legend>How would you like to get it?</legend></fieldset>
+ <div class="f">
+  <input id="name" placeholder="Your name" autocomplete="name">
+  <select id="spot" aria-label="Meet-up spot"></select>
+  <input id="place" placeholder="Locker or pickup point name">
+  <input id="addr" placeholder="Delivery address and suburb" autocomplete="street-address">
+ </div>
+ <div class="sum"><span>Items</span><span id="sub">R0</span></div>
+ <div class="sum"><span>Delivery</span><span id="fee">R0</span></div>
+ <div class="sum t"><span>Total</span><span id="total">R0</span></div>
+ <button class="send" id="send">Send order on WhatsApp</button>
+ <p class="note" id="dnote"></p>
+</div></div>
+
+<script>
+/* ===== EDIT THESE ===== */
+const WHATSAPP = "27647437974"; // country code, no + and no leading 0
+const PRODUCTS = [ // image: "images/file.jpg" or "" for a plain block
+ {id:1,name:"Angular Sports Sunglasses",cat:"Shades",price:130,image:"images/angular-sports-sunglasses-1.png"},
+ {id:2,name:"Classic Black Sunglasses",cat:"Shades",price:80,image:""},
+ {id:3,name:"Handheld Turbo Fan",cat:"Stay Cool",price:150,image:"images/turbo-fan-1.png"},
+ {id:4,name:"Satin Scrunchie Pack",cat:"Wrap It Up",price:40,image:""},
+ {id:5,name:"Satin Head Wrap",cat:"Wrap It Up",price:60,image:""},
+ {id:6,name:"Earring Pack",cat:"Bling",price:50,image:""},
+ {id:7,name:"Satin Bonnet",cat:"Night Mode",price:70,image:""},
+ {id:8,name:"Mini Everyday Self Care Pack",cat:"Pamper Me",price:100,image:""}
+];
+const MEETUP_SPOTS = [{name:"Johannesburg Art Gallery",fee:0},{name:"Park Station Mall",fee:10},{name:"Carlton Centre",fee:30}];
+// fee = estimate in rand. "field" decides what the customer fills in. Remove a line to hide an option.
+const DELIVERY = [
+ {id:"meet",label:"Meet-up",info:"We agree a busy public spot",fee:0,field:"spot"},
+ {id:"point",label:"Pickup point or locker",info:"Pudo, PAXI or Pargo. Fee is an estimate.",fee:60,field:"place"},
+ {id:"door",label:"Courier to my door",info:"Faster. Final fee quoted on WhatsApp.",fee:99,field:"addr"}
+];
+/* ====================== */
+const cart={};let filter="All",dsel=DELIVERY[0].id;
+const $=id=>document.getElementById(id),R=n=>"R"+n.toLocaleString("en-ZA");
+const prod=i=>PRODUCTS.find(p=>p.id==i),ids=()=>Object.keys(cart).filter(i=>cart[i]>0);
+const dFee=d=>d.field==="spot"?(MEETUP_SPOTS[$("spot").selectedIndex]||MEETUP_SPOTS[0]).fee:d.fee;
+const maxSpotFee=Math.max(...MEETUP_SPOTS.map(s=>s.fee));
+
+function filters(){
+ const c=["All",...new Set(PRODUCTS.map(p=>p.cat))];
+ $("filters").innerHTML=c.map(x=>`<button aria-pressed="${x===filter}" data-c="${x}">${x}</button>`).join("");
+ $("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.c;filters();grid()});
+}
+function grid(){
+ $("grid").innerHTML=PRODUCTS.filter(p=>filter==="All"||p.cat===filter).map(p=>`
+ <article class="card"><div class="pic">${p.image?`<img src="${p.image}" alt="${p.name}" loading="lazy">`:p.name[0]}</div>
+ <h3>${p.name}</h3><span class="cat">${p.cat}</span>
+ <div class="row"><span class="price">${R(p.price)}</span><button class="add" data-id="${p.id}">Add</button></div></article>`).join("");
+ $("grid").querySelectorAll(".add").forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;draw();b.textContent="Added";setTimeout(()=>b.textContent="Add",900)});
+}
+function dopts(){
+ $("dtype").innerHTML="<legend>How would you like to get it?</legend>"+DELIVERY.map(d=>`
+ <label class="dopt"><input type="radio" name="d" value="${d.id}" ${d.id===dsel?"checked":""}><b>${d.label}</b> <span>${d.field==="spot"?(maxSpotFee?"free to "+R(maxSpotFee):"free"):d.fee?"from "+R(d.fee):"free"}</span><small>${d.info}</small></label>`).join("");
+ $("dtype").querySelectorAll("input").forEach(r=>r.onchange=()=>{dsel=r.value;draw()});
+}
+function draw(){
+ let sub=0,n=0;
+ $("items").innerHTML=ids().length?ids().map(i=>{const p=prod(i);sub+=p.price*cart[i];n+=cart[i];
+  return `<div class="line"><div><strong>${p.name}</strong><br>${R(p.price)}</div><div class="qty"><button data-d="-1" data-id="${i}" aria-label="Remove one">-</button><span>${cart[i]}</span><button data-d="1" data-id="${i}" aria-label="Add one">+</button></div></div>`}).join(""):`<p class="empty">Your cart is empty. Add something you like.</p>`;
+ $("items").querySelectorAll(".qty button").forEach(b=>b.onclick=()=>{cart[b.dataset.id]+=+b.dataset.d;draw()});
+ const d=DELIVERY.find(x=>x.id===dsel),fee=n?dFee(d):0;
+ $("spot").style.display=d.field==="spot"?"":"none";
+ $("place").style.display=d.field==="place"?"":"none";
+ $("addr").style.display=d.field==="addr"?"":"none";
+ $("sub").textContent=R(sub);$("fee").textContent=n?(fee?R(fee)+(d.field==="spot"?"":" (est.)"):"Free"):"R0";
+ $("total").textContent=R(sub+fee);$("barTotal").textContent=R(sub);$("count").textContent=n;
+ $("dnote").textContent=d.id==="meet"?"We message you to agree a safe, busy meeting spot and time.":"Delivery fee is confirmed on WhatsApp before we ship.";
+}
+function sheet(o){$("sheet").classList.toggle("open",o);$("sheet").setAttribute("aria-hidden",!o)}
+$("open").onclick=()=>sheet(true);$("close").onclick=()=>sheet(false);
+$("sheet").onclick=e=>{if(e.target.id==="sheet")sheet(false)};
+$("send").onclick=()=>{
+ if(!ids().length){alert("Add at least one item first.");return}
+ const d=DELIVERY.find(x=>x.id===dsel),f=dFee(d);let sub=0;
+ const lines=ids().map(i=>{const p=prod(i);sub+=p.price*cart[i];return `- ${cart[i]} x ${p.name} (${R(p.price*cart[i])})`});
+ const where=d.field==="spot"?"Meet-up spot: "+$("spot").value:d.field==="place"?"Pickup point/locker: "+($("place").value||"to be agreed"):"Address: "+($("addr").value||"to be agreed");
+ const msg=`Hi Just Accessories, I'd like to order:\n${lines.join("\n")}\nItems: ${R(sub)}\n\nName: ${$("name").value||"-"}\nDelivery: ${d.label} (${f?R(f):"free"})\n${where}\nEstimated total: ${R(sub+f)}`;
+ window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+};
+$("spot").innerHTML=MEETUP_SPOTS.map(s=>`<option>${s.name} (${s.fee?R(s.fee):"free"})</option>`).join("");
+$("spot").onchange=draw;
+filters();grid();dopts();draw();
+</script>
+</body>
+</html>
