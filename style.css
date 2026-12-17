@@ -9,7 +9,13 @@ body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1
 .logo{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.02em}
 .top a{font-size:14px;font-weight:600;color:var(--ink)}
 .hero{padding:28px 0 22px}
-.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(52px,17vw,120px);line-height:.88;letter-spacing:-.05em;animation:in .6s ease-out both}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(52px,17vw,120px);line-height:.88;letter-spacing:-.05em}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ch{display:inline-block;translate:0 115%;transition:translate .8s cubic-bezier(.2,.8,.2,1)}
+.in .ch{translate:0 0}
+.ch.pop{animation:wiggle .5s ease}
+@keyframes wiggle{40%{transform:skewX(-14deg)}}
+@media(prefers-reduced-motion:reduce){.ch{translate:none;transition:none}.ch.pop{animation:none}}
 .hero p{margin-top:16px;max-width:380px;color:#4a4742}
 @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hero h1{animation:none}html{scroll-behavior:auto}}
