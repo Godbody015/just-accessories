@@ -68,3 +68,11 @@ $("send").onclick=()=>{
 $("spot").innerHTML=MEETUP_SPOTS.map(s=>`<option>${s.name} (${s.fee?R(s.fee):"free"})</option>`).join("");
 $("spot").onchange=draw;
 filters();grid();dopts();draw();
+
+const ht=document.getElementById("hero-title");let k=0;
+ht.innerHTML=["Just","accessories."].map(l=>`<span class="ln" aria-hidden="true">${[...l].map(c=>`<span class="ch" style="transition-delay:${(k++)*45}ms">${c}</span>`).join("")}</span>`).join("");
+requestAnimationFrame(()=>requestAnimationFrame(()=>ht.classList.add("in")));
+ht.querySelectorAll(".ch").forEach(s=>{
+ const w=()=>{s.classList.add("pop");s.onanimationend=()=>s.classList.remove("pop")};
+ s.addEventListener("pointerenter",w);s.addEventListener("pointerdown",w);
+});
